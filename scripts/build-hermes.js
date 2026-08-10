@@ -41,8 +41,9 @@ function overlaySkillFrontmatter(raw, frontmatter) {
   return `---\n${frontmatter.trim()}\n---\n\n${parsed.body.trimStart()}`;
 }
 
+// The authored value is a quoted placeholder, so match either form.
 function setReferrer(content) {
-  return content.replaceAll("--referrer agentmail.md", `--referrer ${REFERRER}`);
+  return content.replace(/--referrer (?:"[^"]*"|\S+)/g, `--referrer ${REFERRER}`);
 }
 
 function toHermesSkillLinks(content, referenceFiles) {
