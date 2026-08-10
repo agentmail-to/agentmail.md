@@ -1,7 +1,7 @@
 // Build a local copy of the AgentMail skill package adapted for offline use as
 // a plain folder of .md files:
 //   - https://agentmail.md/<file> links  ->  relative file paths (core.md, llms.txt)
-//   - the signup `--referrer agentmail.md` value is set from --referrer
+//   - the signup `--referrer` value is set from --referrer
 // External AgentMail links are left untouched.
 //
 // Run: `npm run build:local -- [--out=local] [--referrer=<value>]`
@@ -41,8 +41,9 @@ function toLocalLinks(content) {
 }
 
 // Set only the signup referrer value; do not rewrite the hosted reference URL.
+// The authored value is a quoted placeholder, so match either form.
 function setReferrer(content) {
-  return content.replaceAll("--referrer agentmail.md", `--referrer ${REFERRER}`);
+  return content.replace(/--referrer (?:"[^"]*"|\S+)/g, `--referrer ${REFERRER}`);
 }
 
 rmSync(OUT, { recursive: true, force: true });

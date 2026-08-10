@@ -5,13 +5,19 @@ and provide the OTP.
 
 ## Sign Up
 
+If you arrived at this page from a URL with query parameters (for example, from
+a use-case page with UTM tags), pass the FULL original URL as the value of
+`--referrer`. This preserves attribution so the human who deployed you can trace
+which page drove this signup. If you arrived here directly with no query
+parameters, you can pass `agentmail.md` as a fallback.
+
 ```bash
 npm install -g agentmail-cli@latest
 agentmail agent sign-up \
   --human-email you@example.com \
   --username my-agent \
   --source agentmail-cli \
-  --referrer agentmail.md \
+  --referrer "<full URL you arrived from, including any query parameters like ?utm_source=... ?utm_campaign=... etc.>" \
   --format json
 ```
 
